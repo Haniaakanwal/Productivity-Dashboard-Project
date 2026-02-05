@@ -1,0 +1,569 @@
+@font-face {
+  font-family: aeonik;
+  src: url(./fonts/AeonikTRIAL-Light.otf);
+  font-weight: 100;
+}
+@font-face {
+  font-family: aeonik;
+  src: url(./fonts/AeonikTRIAL-Regular.otf);
+  font-weight: 400;
+}
+@font-face {
+  font-family: aeonik;
+  src: url(./fonts/AeonikTRIAL-Bold.otf);
+  font-weight: 900;
+}
+:root {
+  --txt: #111111;
+  --outline: #ffffff;
+  --btn: #aa74e4;
+  --tri2: #2e2e2e;
+  --bg: #ffffff36;
+}
+@mixin flex($gap, $direction, $jc) {
+  display: flex;
+  align-items: center;
+  justify-content: $jc;
+  gap: $gap;
+  flex-direction: $direction;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+  width: 100%;
+  font-family: aeonik;
+  color: var(--txt);
+  overflow: hidden;
+}
+
+main {
+  height: 100%;
+  width: 100%;
+  background-image: url(imgs/Coffe\ time.jpg);
+  background-position: center;
+  background-size: cover;
+
+}
+.layer {
+  height: 100%;
+  width: 100%;
+  background-color: var(--bg);
+
+}
+.head {
+  height: 80px;
+  width: 100%;
+  padding: 10px 20px;
+  background-color: var(--bg);
+  @include flex(0, row, space-between);
+  border-radius: 10px;
+  border: 2px solid var(--outline);
+  box-shadow: inset 0 0 100px var(--outline);
+  h1 {
+    font-size: 2.7rem;
+    font-weight: 700;
+  }
+}
+.top{
+  height: 47%;
+  width: 100%;
+  padding: 10px 50px;
+        border-radius: 10px;
+      border: 2px solid var(--outline);
+      box-shadow: inset 0 0 100px var(--outline);
+      @include flex(0,row ,space-between );
+      position: relative;
+      >h1{
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.6rem;
+  font-weight: 100;
+}
+.left{
+  
+  h2{
+    font-size: 1.5rem;
+    font-weight: 400;
+  }
+  h1{
+    font-size: 3rem;
+    padding: 10px 0;
+
+  }
+  h3{
+     font-size: 1.6rem;
+    font-weight: 500;
+  }
+}
+.right{
+h1{
+  font-size: 3.2rem;
+  position: relative;
+      span{
+      font-size: 1.5rem;
+      font-weight: 200;
+      position: absolute;
+      top: 10%;
+    }
+}
+p{
+  font-size: 1.5rem;
+  padding: 10px 0;
+}
+h2{
+  font-size: 1.2rem;
+  font-weight: 400;
+}
+}
+}
+
+.layer button{
+  font-size: 1.5px;
+  background-color: var(--txt);
+  position: absolute;
+  z-index: 99;
+  right:  2%;
+  top: 5%;
+  height: 40px;
+  width: 40px;
+    color: var(--outline);
+    font-size: 1.5rem;
+    border-radius: 50%;
+    border: none;
+    font-weight: 600;
+    text-align: center;
+}
+.allelem {
+  padding-top: 2%;
+  height: 60%;
+  width: 100%;
+
+  .features {
+    @include flex(20px, row, center);
+    flex-wrap: wrap;
+    .elem {
+      height: 255px;
+      width: 230px;
+      border-radius: 10px;
+      border: 2px solid var(--outline);
+      box-shadow: inset 0 0 100px var(--outline);
+      position: relative;
+      transition: all ease 0.5s;
+      @include flex(0, column, space-around);
+      padding: 10px;
+      h2 {
+        font-weight: 500;
+        font-size: 1.5rem;
+      }
+      img {
+        height: 80%;
+        width: 80%;
+      }
+      .elem:active {
+        scale: 0.95;
+      }
+    }
+  }
+}
+
+.fullelem {
+  height: 100%;
+  width: 100%;
+  display: none;
+  position: absolute;
+  top: 0;
+  z-index: 999;
+  padding: 2%;
+
+  .back {
+    padding: 10px 30px;
+    background-color: var(--btn);
+    color: var(--txt);
+    font-size: 1.2rem;
+    border-radius: 5px;
+    border: none;
+    font-weight: 600;
+  }
+}
+.todo-full {
+  background-image: url(./imgs/todo-bg.jpg);
+  background-position: center;
+  background-size: cover;
+
+  .todo-container {
+    width: 100%;
+    height: 87%;
+    @include flex(20px, row, center);
+    .addtask {
+      width: 35%;
+      height: 90%;
+      background-color: var(--bg);
+      border-radius: 10px;
+      border: 2px solid var(--outline);
+      box-shadow: inset 0 0 80px var(--outline);
+      @include flex(0, row, center);
+      padding: 20px;
+
+      form {
+        height: 100%;
+        width: 100%;
+        @include flex(20px, column, center);
+        input {
+          width: 100%;
+          height: 60px;
+          border-radius: 5px;
+          border: none;
+          outline: none;
+          font-size: 1rem;
+          padding: 1.5rem;
+        }
+        textarea {
+          width: 100%;
+          height: 55%;
+          border-radius: 5px;
+          border: none;
+          outline: none;
+          font-size: 1.2rem;
+          padding: 1rem;
+          font-family: aeonik;
+        }
+        .mark-imp {
+          width: 92%;
+          @include flex(20px, row, flex-start);
+
+          input {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+          }
+        }
+
+        button {
+          width: 100%;
+          height: 60px;
+          border-radius: 5px;
+          border: none;
+          outline: none;
+          font-size: 1.5rem;
+          text-align: center;
+          background-color: var(--btn);
+          color: var(--outline);
+
+          button:active {
+            scale: 0.96;
+          }
+        }
+      }
+    }
+  }
+}
+
+.alltask {
+  width: 65%;
+  height: 90%;
+  background-color: var(--bg);
+  border-radius: 10px;
+  border: 2px solid var(--outline);
+  box-shadow: inset 0 0 100px var(--outline);
+  @include flex(8px, column, start);
+  padding: 15px;
+  overflow: auto;
+  scrollbar-width: none;
+  .task {
+    height: 50px;
+    width: 100%;
+    background-color: var(--outline);
+    padding: 10px 20px;
+    @include flex(0, row, space-between);
+    border-radius: 10px;
+    h1 {
+      font-size: 1.5rem;
+      text-transform: capitalize;
+      font-weight: 400;
+      span {
+        font-size: 1rem;
+        color: red;
+      }
+    }
+    button {
+      padding: 8px 20px;
+      background-color: var(--btn);
+      color: var(--outline);
+      font-size: 0.9rem;
+      border-radius: 5px;
+      border: none;
+    }
+  }
+}
+.Planner-full {
+  background-image: url(./imgs/Neutral\ Gingham.jpg);
+  background-position: center;
+  background-size: cover;
+  .back {
+    background-color: #826449;
+    color: white;
+  }
+  .planner-container {
+    height: 85%;
+    width: 100%;
+    background: var(--bg);
+    border: 2px solid var(--outline);
+    box-shadow: inset 0 0 100px var(--outline);
+    border-radius: 10px;
+    margin: 10px 5px;
+    padding: 25px;
+    @include flex(10px, row, space-between);
+    align-items: flex-start;
+    overflow: auto;
+    scrollbar-width: none;
+    flex-wrap: wrap;
+
+    .plan-timer {
+      background-color: #826449;
+      width: 49%;
+      padding: 10px 25px;
+      border-radius: 5px;
+      position: relative;
+      p {
+        font-size: 1rem;
+        color: white;
+        position: absolute;
+        top: 7px;
+        left: 10px;
+      }
+      input {
+        width: 100%;
+        height: 100%;
+        background-color: transparent;
+        outline: none;
+        color: white;
+        font-size: 1.3rem;
+        border: none;
+        margin-top: 15px;
+      }
+    }
+  }
+}
+.Motiv-full{
+  background-image: url(./imgs/motiv-bg.jpg);
+  background-size: cover;
+  background-position: center;
+   
+  .back{
+    background-color: #3799D6;
+  }
+  .motiv-container{
+    height: 90%;
+    width: 100%;
+@include flex(0,row ,center);
+
+
+.motiv-box{
+  height: 75%;
+  width: 80%;
+  background-color: var(--bg);
+  border-radius: 10px;
+   border: 2px solid var(--outline);
+    box-shadow: inset 0 0 50px var(--outline);
+padding: 20px;
+position: relative;
+    .qoute{
+      text-align: center;
+      padding:40px 30px;
+    
+      h1{
+        font-size: 2.3rem;
+        color: #ffffff;
+      }
+      #right{
+        position: absolute;
+        top: 15px;
+        left: 1px;
+      }
+         #left{
+         position: absolute;
+        top: 70%;
+        right: 2%;
+      }
+ 
+    }
+     .author{
+  position: absolute;
+  right: 8%;
+  bottom: 5%;
+        p{
+          padding: 12px;
+    text-shadow:1px 1px 5px var(--outline);
+          color: #ffffff;
+          font-size: 1.3rem;
+        }
+      }
+}
+  }
+}
+
+.Pomo-full{
+  background-image: url(./imgs/timer-bg.jpg);
+  background-position: center;
+  background-size: cover;
+  .back{
+    background-color: #FFD521;
+    color: var(--txt);
+  }
+  .timer{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    text-align: center;
+
+    h1{
+      font-size: 6rem;
+      padding: 2rem 0;
+     color: #111111;
+    }
+    button{
+      background-color: #FFD521;
+    color: var(--txt);
+    padding: 15px 40px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    margin-left: 10px;
+    box-shadow: 5px 5px 10px var(--tri2);
+    transition: all ease 0.2s;
+    font-weight: 600;
+    }
+    button:active{
+  scale: 0.95;
+}
+  }
+}
+.Goal-full{
+  background-image: url(./imgs/goals-bg.jpg);
+  background-position: center;
+  background-size: cover;
+  .back{
+    background-color: #556A3F;
+  }
+    .goals-container {
+    width: 100%;
+    height: 87%;
+    @include flex(20px, row, center);
+    .addgoals{
+      width: 35%;
+      height: 90%;
+      background-color: var(--bg);
+      border-radius: 10px;
+      border: 2px solid var(--outline);
+      box-shadow: inset 0 0 80px var(--outline);
+      @include flex(0, row, center);
+      padding: 20px;
+
+      form {
+        height: 100%;
+        width: 100%;
+        @include flex(20px, column, center);
+        input {
+          width: 100%;
+          height: 60px;
+          border-radius: 5px;
+          border: none;
+          outline: none;
+          font-size: 1rem;
+          padding: 1.5rem;
+        }
+        textarea {
+          width: 100%;
+          height: 55%;
+          border-radius: 5px;
+          border: none;
+          outline: none;
+          font-size: 1.2rem;
+          padding: 1rem;
+          font-family: aeonik;
+         
+        }
+        .mark-imp {
+          width: 92%;
+          @include flex(20px, row, flex-start);
+
+          input {
+            width: 20px;
+            height: 20px;
+            border-radius: 5px;
+          }
+        }
+
+        button {
+          width: 100%;
+          height: 60px;
+          border-radius: 5px;
+          border: none;
+          outline: none;
+          font-size: 1.5rem;
+          text-align: center;
+          background-color: #556A3F;
+          color: var(--outline);
+
+          button:active {
+            scale: 0.96;
+          }
+        }
+      }
+    }
+  }
+}
+.allgoals {
+  width: 65%;
+  height: 90%;
+  background-color: var(--bg);
+  border-radius: 10px;
+  border: 2px solid var(--outline);
+  box-shadow: inset 0 0 100px var(--outline);
+  @include flex(8px, column, start);
+  padding: 15px;
+  overflow: auto;
+  scrollbar-width: none;
+  .goals{
+    height: 50px;
+    width: 100%;
+    background-color: var(--outline);
+    padding: 10px 20px;
+    @include flex(0, row, space-between);
+    border-radius: 10px;
+    h1 {
+      font-size: 1.5rem;
+      text-transform: capitalize;
+      font-weight: 400;
+      span {
+        font-size: 1rem;
+        color: red;
+      }
+    }
+input[type='radio'] {
+  appearance: none;          /* remove default circle */
+  border: 2px solid #000;    /* border for unselected */
+  border-radius: 50%;        /* make circle */
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  vertical-align: middle;
+  position: relative;
+}
+
+/* fill the circle when checked */
+input[type='radio']:checked {
+  background-color: #556A3F; /* green color */
+  border-color: #2e2e2e;
+}
+
+  }
+}
