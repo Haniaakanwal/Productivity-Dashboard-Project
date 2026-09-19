@@ -273,7 +273,7 @@ function pomodoroTimer() {
                 updateTimer()
             }
 
-        }, 10)
+        }, 100)
     }
     function pauseTimer() {
         clearInterval(timerInterval)
